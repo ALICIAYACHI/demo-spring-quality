@@ -103,7 +103,7 @@ public class JdbcVetRepositoryImpl implements VetRepository {
     
 	@Override
 	public Vet findById(int id) throws DataAccessException {
-		Vet vet;
+		Vet vet = new Vet();
 		try {
 			Map<String, Object> vet_params = new HashMap<>();
 			vet_params.put("id", id);
@@ -163,7 +163,7 @@ public class JdbcVetRepositoryImpl implements VetRepository {
 		this.namedParameterJdbcTemplate.update("DELETE FROM vet_specialties WHERE vet_id=:id", params);
 		for (Specialty spec : vet.getSpecialties()) {
 			params.put("spec_id", spec.getId());
-			if(!(spec.getId() == null)) {
+			if (spec.getId() != null) {
 				this.namedParameterJdbcTemplate.update("INSERT INTO vet_specialties VALUES (:id, :spec_id)", params);
 			}
 		}
